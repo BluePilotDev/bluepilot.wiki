@@ -2,13 +2,19 @@ Much like Comma the Ford system has three components, where there is a model, co
 
 To further complicate things, there is not a single signal from the IPMA to the PSCM, rather there are 7 signals that describe the path the vehicle needs to take, along with some toggles about how it should go about attempting to follow that path.
 
-**Curvature** - A measurement of the radius of the road in front of the vehicle
-**Curvature Rate **- A measurement of how quickly the radius of the road in front of the vehicle is changing
-**Path Offset **- How far from the center of the vehicle is away from the center of the ideal path
-**Path Angle** - The ideal angle for the vehicle to move along to reach a path offset of zero
-**Ramp Type** - How quickly should the steering rack adjust to changes in control signals
-**Precision Type** - How strictly should the steering rack attempt to follow the described path
-**Mode** - Off, limited, extended.
+* **Curvature** - A measurement of the radius of the road in front of the vehicle
+
+* **Curvature Rate**- A measurement of how quickly the radius of the road in front of the vehicle is changing
+
+* **Path Offset**- How far from the center of the vehicle is away from the center of the ideal path
+
+* **Path Angle** - The ideal angle for the vehicle to move along to reach a path offset of zero
+
+* **Ramp Type** - How quickly should the steering rack adjust to changes in control signals
+
+* **Precision Type** - How strictly should the steering rack attempt to follow the described path
+
+* **Mode** - Off, limited, extended.
 
 By using the extensive data logging capabilities of the Comma3x, we have been able to monitor all 7 of these signals on BlueCruise and Lane Centering drives, and attempt to reverse engineer how Ford calculates each one. The first three are relatively easy to reverse engineer and calculate based on the names and a basic understanding of geometry. The last four however present a much bigger challenge. We do have a pretty good idea of when Ford toggles precision type and ramp type based on the planned path, and mode seems to be a variable that is designed for future use because it has no discernible effect on output. However the path angle variable is calculated using a proprietary model predictive controller algorithm that we cannot duplicate. In accordance with Murphy's Law, path angle is the most influential control signal at our disposal (and we don't know how to calculate it).
 
