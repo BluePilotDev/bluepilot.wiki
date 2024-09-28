@@ -1,13 +1,14 @@
 Much like Comma the Ford system has three components, where there is a model, control code (lateral planner), and safety code. For the Ford system "The Model" is an output from the IPMA (image processing module A) to the lateral planner which is inside the PSCM (power steering control module), which is built into the steering rack and pinion unit. For most other manufacturers (Toyota, Honda, etc) the lateral planner lives in the IPMA, along with the model and the output is a direct signal to control the steering wheel. Since Ford's lateral planner is in the power steering rack itself, we cannot bypass it and control the steering wheel directly. This means that when OpenPilot is interfacing with a Ford vehicle, it is not providing a signal to control the steering wheel like every other manufacturer the system supports, it is translating the output of the comma model into a data structure that mimics what the output of the IPMA from Ford would be, so that the lateral planner in the PSCM will execute the movements that we desire.
 
 To further complicate things, there is not a single signal from the IPMA to the PSCM, rather there are 7 signals that describe the path the vehicle needs to take, along with some toggles about how it should go about attempting to follow that path.
-Curvature - A measurement of the radius of the road in front of the vehicle
-Curvature Rate - A measurement of how quickly the radius of the road in front of the vehicle is changing
-Path Offset - How far from the center of the vehicle is away from the center of the ideal path
-Path Angle - The ideal angle for the vehicle to move along to reach a path offset of zero
-Ramp Type - How quickly should the steering rack adjust to changes in control signals
-Precision Type - How strictly should the steering rack attempt to follow the described path
-Mode - Off, limited, extended.
+
+**Curvature** - A measurement of the radius of the road in front of the vehicle
+**Curvature Rate **- A measurement of how quickly the radius of the road in front of the vehicle is changing
+**Path Offset **- How far from the center of the vehicle is away from the center of the ideal path
+**Path Angle** - The ideal angle for the vehicle to move along to reach a path offset of zero
+**Ramp Type** - How quickly should the steering rack adjust to changes in control signals
+**Precision Type** - How strictly should the steering rack attempt to follow the described path
+**Mode** - Off, limited, extended.
 
 By using the extensive data logging capabilities of the Comma3x, we have been able to monitor all 7 of these signals on BlueCruise and Lane Centering drives, and attempt to reverse engineer how Ford calculates each one. The first three are relatively easy to reverse engineer and calculate based on the names and a basic understanding of geometry. The last four however present a much bigger challenge. We do have a pretty good idea of when Ford toggles precision type and ramp type based on the planned path, and mode seems to be a variable that is designed for future use because it has no discernible effect on output. However the path angle variable is calculated using a proprietary model predictive controller algorithm that we cannot duplicate. In accordance with Murphy's Law, path angle is the most influential control signal at our disposal (and we don't know how to calculate it).
 
