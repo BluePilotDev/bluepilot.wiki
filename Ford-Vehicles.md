@@ -24,7 +24,7 @@ https://github.com/commaai/openpilot#readme
 
 ***
 
-## 2021+ F150 Package Compatibility:
+### 2021+ F150 Package Compatibility:
 The 2021+ F150 comes with many confusing packages, and the supply chain shortages also meant some placeholder packages existed such as: "Prep" packages.
 
 I've tried distilling the information I found from various sites into the chart below and created an Appendix at the end with screenshots of the data related to the Co-Pilot 360 packages.
@@ -90,7 +90,7 @@ _*No one has tested Lane keep assist with the comma3X - Lane Keep Assist will al
 
 ***
 
-## Purchasing a comma 3X and additional hardware:
+### Purchasing a comma 3X and additional hardware:
 
 comma's Website: [comma 3X](https://comma.ai/shop/comma-3x)
 
