@@ -13,15 +13,6 @@ This Wiki is focused on the 2021+ Ford F150 and to help distill the following:
 
 ❌  If you own an F150 model year before 2021, stop reading your vehicle is not supported. 
 
-Technical details of the Ford Architecture related to comma and OpenPilot can be found here: 
-[OpenPilot Ford Wiki](https://github.com/commaai/openpilot/wiki/Ford)
-
-comma's website:
-https://comma.ai/
-
-OpenPilot Software:
-https://github.com/commaai/openpilot#readme
-
 ***
 
 ### 2021+ F150 Package Compatibility:
