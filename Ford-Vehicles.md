@@ -114,7 +114,7 @@ _Note: Ford Q4 Harness is toward the bottom under "Development Harnesses"_
 
 ***
 
-## Installation:
+### Installation:
 _Note: If you have the older comma 3 with red panda the instructions will be slightly different._
 
 
